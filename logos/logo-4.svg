@@ -1,0 +1,15 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo 4: Circle badge — claw over Mac Mini, minimal circle border -->
+  <rect width="200" height="200" fill="#0b0b0a"/>
+  <!-- Outer ring -->
+  <circle cx="100" cy="100" r="88" stroke="#c9a84c" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="100" cy="100" r="80" stroke="#c9a84c" stroke-width="0.5" opacity="0.2"/>
+  <!-- Mac Mini compact -->
+  <rect x="52" y="118" width="96" height="28" rx="4" fill="#111110" stroke="#c9a84c" stroke-width="2"/>
+  <rect x="72" y="110" width="56" height="10" rx="2" fill="#111110" stroke="#c9a84c" stroke-width="1.5"/>
+  <circle cx="136" cy="132" r="3" fill="#c9a84c"/>
+  <!-- Three claws -->
+  <line x1="68" y1="48" x2="78" y2="108" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <line x1="98" y1="42" x2="100" y2="108" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <line x1="128" y1="48" x2="122" y2="108" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+</svg>

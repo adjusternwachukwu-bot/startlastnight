@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StartLastNight — You should have started last night.</title>
+    <meta name="description" content="Everyone else started building last night. This is how you catch up. Mac Mini + OpenClaw, configured by Jude. Plug in. Start tonight.">
+    <meta property="og:title" content="StartLastNight — OpenClaw. From Zero to Developer.">
+    <meta property="og:description" content="OpenClaw on Mac Mini turns non-technical people into real developers. Expert setup. Secure out of the box.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://startlastnight.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e2c97e;
+            --gold-dim: rgba(201, 168, 76, 0.12);
+            --gold-glow: rgba(201, 168, 76, 0.06);
+            --bg: #0b0b0a;
+            --bg-card: #111110;
+            --bg-elevated: #141413;
+            --border: #1e1e1b;
+            --border-light: #2a2a25;
+            --text: #9a968e;
+            --text-light: #c8c4ba;
+            --cream: #e8e4db;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+        /* Nav */
+        nav {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: var(--gold); }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-right a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-right a:hover { color: var(--gold); }
+        .btn-nav {
+            border: 1px solid var(--gold) !important;
+            color: var(--gold) !important;
+            padding: 8px 20px;
+            transition: all 0.3s !important;
+        }
+        .btn-nav:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+        /* Hero */
+        .hero {
+            padding: 110px 0 80px;
+            text-align: center;
+        }
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+        }
+        .hero h1 em { font-style: italic; color: var(--gold-light); }
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text);
+            max-width: 520px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-gold { background: var(--gold); color: var(--bg); }
+        .btn-gold:hover { background: var(--gold-light); }
+        .btn-ghost { border: 1px solid var(--border-light); color: var(--text-light); background: transparent; }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* OpenClaw logo SVG area */
+        .openclaw-mark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 32px;
+        }
+
+        /* Section base */
+        .section { padding: 0 0 90px; }
+        .section-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 40px;
+            line-height: 1.15;
+        }
+
+        /* How it works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 60px;
+        }
+        .step {
+            background: var(--bg);
+            padding: 28px 22px;
+            text-align: center;
+        }
+        .step-num {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .step p { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+
+        /* Setup cards */
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+        .setup-card {
+            background: var(--bg);
+            padding: 44px 36px;
+        }
+        .setup-card.featured {
+            background: var(--bg-card);
+            border-top: 2px solid var(--gold);
+        }
+        .setup-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--gold);
+            padding: 4px 10px;
+            margin-bottom: 18px;
+        }
+        .setup-tier {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .setup-price {
+            font-family: var(--serif);
+            font-size: 3.2rem;
+            font-weight: 500;
+            color: var(--cream);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .setup-recurring {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .setup-desc {
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 300;
+            margin-bottom: 24px;
+            line-height: 1.75;
+        }
+        .setup-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        .setup-features li {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-weight: 300;
+        }
+        .setup-features li:last-child { border: none; }
+        .setup-features li::before { content: "\2014"; color: var(--gold); margin-right: 12px; }
+        .setup-card .btn { width: 100%; text-align: center; }
+        .setup-note {
+            font-size: 0.7rem;
+            color: var(--text);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+        .service-card {
+            background: var(--bg);
+            padding: 36px 28px;
+        }
+        .service-card.urgent {
+            background: var(--bg-card);
+            border-top: 2px solid #c0392b;
+        }
+        .service-icon {
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+            filter: grayscale(0.3);
+        }
+        .service-name {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 10px;
+        }
+        .service-price-tag {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .service-desc {
+            font-size: 0.83rem;
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Warning callout */
+        .warning-bar {
+            border: 1px solid #c0392b33;
+            background: #c0392b08;
+            padding: 28px 36px;
+            margin-bottom: 48px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .warning-bar .warn-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .warning-bar h3 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            color: var(--cream);
+            margin-bottom: 6px;
+        }
+        .warning-bar p {
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Founder */
+        .founder-section {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 48px;
+            align-items: start;
+            border: 1px solid var(--border);
+            padding: 44px;
+            background: var(--bg-card);
+            margin-bottom: 90px;
+        }
+        .founder-photo {
+            width: 200px;
+            height: 200px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--text);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .founder-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .founder-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .founder-name {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 4px;
+        }
+        .founder-title {
+            font-size: 0.78rem;
+            color: var(--text);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .founder-bio {
+            font-size: 0.88rem;
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .founder-creds {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .cred {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text);
+            border-left: 2px solid var(--gold);
+            padding-left: 10px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 80px 0 100px;
+        }
+        .final-cta h2 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .final-cta p {
+            color: var(--text);
+            font-weight: 300;
+            margin-bottom: 36px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        footer .copy { font-size: 0.75rem; color: #3a3830; }
+        footer .links { display: flex; gap: 24px; }
+        footer .links a {
+            font-size: 0.75rem;
+            color: #3a3830;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer .links a:hover { color: var(--text); }
+
+        @media (max-width: 768px) {
+            .steps, .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .setup-grid { grid-template-columns: 1fr; }
+            .founder-section { grid-template-columns: 1fr; }
+            .founder-photo { width: 120px; height: 120px; }
+            .nav-right a:not(.btn-nav) { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <nav>
+        <a href="/" class="logo">Start<span>Last</span>Night</a>
+        <div class="nav-right">
+            <a href="#openclaw">NightShift</a>
+            <a href="#services">Services</a>
+            <a href="#jude">About</a>
+            <a href="#openclaw" class="btn-nav">Order NightShift</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-eyebrow">Everyone else started last night</div>
+
+        <!-- OpenClaw Logo -->
+        <div class="openclaw-mark">
+            <img src="/logos/nightshift-logo.jpg" alt="OpenClaw — NightShift" style="width:140px;height:140px;object-fit:contain;border-radius:8px;">
+        </div>
+
+        <h1>You are already<br><em>behind.</em><br>Start tonight.</h1>
+        <p class="hero-sub">
+            Mac Mini + OpenClaw, configured personally by Jude. Plug it in and you are building real software — in plain English — the same night it arrives. No degree. No bootcamp. No excuses.
+        </p>
+        <div class="hero-cta">
+            <a href="#openclaw" class="btn btn-gold">Order Your NightShift</a>
+            <a href="#services" class="btn btn-ghost">Need Expert Help?</a>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="openclaw">
+        <div class="section-eyebrow">How NightShift works</div>
+        <div class="section-title">You buy the hardware.<br>We build the NightShift.</div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <p>Order below. Purchase your Mac Mini from Apple — standard or custom.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <p>We install OpenClaw, harden the machine, and test everything. Fully secure, out of the box.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <p>Ships to you within 24 hours of completion.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <p>Plug it in. Talk to OpenClaw. Ship your first project.</p>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="setup-grid">
+            <div class="setup-card">
+                <div class="setup-tier">NightShift Personal</div>
+                <div class="setup-price">$5,500</div>
+                <div class="setup-recurring">+ $99/mo starting month 2</div>
+                <div class="setup-desc">
+                    You buy the Mac Mini. We configure it with OpenClaw, lock it down, and ship it to you ready to go. No prior experience needed.
+                </div>
+                <ul class="setup-features">
+                    <li>OpenClaw installed and personalized</li>
+                    <li>Secure setup — hardened out of the box</li>
+                    <li>Local AI — runs fully offline</li>
+                    <li>Plain-English coding assistant</li>
+                    <li>30 days free hands-on support</li>
+                    <li>Ships within 24hrs of completion</li>
+                </ul>
+                <a href="https://buy.stripe.com/6oUfZigrmgQufa3gy3cbC01" target="_blank" class="btn btn-ghost">Order NightShift Personal — $5,500</a>
+                <div class="setup-note">First month free. Billing starts day 31.</div>
+            </div>
+            <div class="setup-card featured">
+                <div class="setup-badge">Ship Real Products</div>
+                <div class="setup-tier">NightShift Developer</div>
+                <div class="setup-price">$6,500</div>
+                <div class="setup-recurring">+ $199/mo starting month 2</div>
+                <div class="setup-desc">
+                    You buy the Mac Mini. We load the full dev stack — APIs, agent frameworks, deployment tooling — and ship it ready to build on day one.
+                </div>
+                <ul class="setup-features">
+                    <li>Everything in Personal</li>
+                    <li>Full dev environment pre-configured</li>
+                    <li>Agent frameworks ready to deploy</li>
+                    <li>API server and live endpoint setup</li>
+                    <li>Deploy your first project in week 1</li>
+                    <li>30 days free hands-on support</li>
+                    <li>Ships within 24hrs of completion</li>
+                </ul>
+                <a href="https://buy.stripe.com/fZu14oejefMq5ztbdJcbC02" target="_blank" class="btn btn-gold">Order NightShift Developer — $6,500</a>
+                <div class="setup-note">First month free. Billing starts day 31.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="section-eyebrow">Expert services</div>
+        <div class="section-title">Some things need<br>a human behind them</div>
+
+        <div class="warning-bar">
+            <div class="warn-icon">&#9888;</div>
+            <div>
+                <h3>OpenClaw is powerful. It is not a replacement for a real expert.</h3>
+                <p>
+                    A production crash, a security breach, a broken deployment at 2am — these are not moments to learn on the job. That is what Jude is for. Every OpenClaw setup comes with 30 days of direct access. When the 30 days end, you choose a service plan. Do not wait until something breaks to make that decision.
+                </p>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card urgent">
+                <div class="service-icon">&#128680;</div>
+                <div class="service-name">Emergency Recovery</div>
+                <div class="service-price-tag">From $500 / incident</div>
+                <div class="service-desc">
+                    Production is down. Data is at risk. You need someone who has seen this before and knows exactly what to do. Available around the clock for OpenClaw clients.
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128274;</div>
+                <div class="service-name">Security Audit</div>
+                <div class="service-price-tag">From $750 / audit</div>
+                <div class="service-desc">
+                    OpenClaw secures your machine on setup. This goes deeper — your code, your APIs, your data exposure. Delivered as a written report with action items.
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128161;</div>
+                <div class="service-name">Architecture Review</div>
+                <div class="service-price-tag">From $400 / session</div>
+                <div class="service-desc">
+                    Before you build big, have someone review the plan. One hour can save months of refactoring. Covers stack, data flow, scaling, and cost.
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9881;</div>
+                <div class="service-name">Custom Build</div>
+                <div class="service-price-tag">Quoted per project</div>
+                <div class="service-desc">
+                    Need something OpenClaw cannot handle alone? Bring in the builder. APIs, integrations, agent systems, full-stack products. Scoped and delivered.
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128202;</div>
+                <div class="service-name">Monthly Retainer</div>
+                <div class="service-price-tag">From $299/mo</div>
+                <div class="service-desc">
+                    Ongoing expert access. Code reviews, deploys, questions answered, problems caught before they happen. Peace of mind on a monthly subscription.
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#127891;</div>
+                <div class="service-name">1-on-1 Mentorship</div>
+                <div class="service-price-tag">$150 / session</div>
+                <div class="service-desc">
+                    OpenClaw teaches you to build. Jude teaches you to think like a developer. Weekly sessions, real projects, real feedback. For serious learners only.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder -->
+    <div class="founder-section" id="jude">
+        <div class="founder-photo" id="founderPhoto">
+            <!-- Swap src when headshot is ready -->
+            Photo coming
+        </div>
+        <div>
+            <div class="founder-eyebrow">The person behind the setup</div>
+            <div class="founder-name">Jude Nwachukwu</div>
+            <div class="founder-title">Founder &amp; Lead Developer</div>
+            <p class="founder-bio">
+                Every machine I ship, I configure personally. I do not outsource it, and I do not rush it. Before I got into AI and software, I spent five years in risk management at State Farm — which means I think about what goes wrong before it does.
+            </p>
+            <p class="founder-bio">
+                OpenClaw is the real AI I run on my own machines. I configure every unit personally, secure it, test it, and ship it. My job is to make sure it works for you — and to be there when an AI is not enough.
+            </p>
+            <div class="founder-creds">
+                <div class="cred">Texas Southern University</div>
+                <div class="cred">5 yrs Risk Management</div>
+                <div class="cred">AI Systems Developer</div>
+                <div class="cred">Quantum Computing</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>You should have<br><em style="font-style:italic;color:var(--gold-light)">started last night.</em></h2>
+        <p>Tonight is close enough. Your setup ships within 24 hours of your Mac Mini arriving.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="#openclaw" class="btn btn-gold">Order Your NightShift</a>
+            <a href="mailto:adjusternwachukwu@gmail.com" class="btn btn-ghost">Talk to Jude</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copy">2026 StartLastNight</div>
+        <div class="links">
+            <a href="mailto:adjusternwachukwu@gmail.com">Contact Jude</a>
+            <a href="#services">Services</a>
+            <a href="#openclaw">NightShift</a>
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>

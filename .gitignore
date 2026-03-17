@@ -1,0 +1,6 @@
+waitlist.json
+*.env
+.env*
+node_modules/
+*.log
+logos/nightshift-logo.jpg

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only 6 States Are Posting Jobs Right Now — StartLastNight</title>
+    <meta name="description" content="We analyzed 221 job listings from the last 7 days. Only 6 states are actively hiring with location-specific roles. Here's what that means for you.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #c9a84c;
+            --gold-dim: rgba(201, 168, 76, 0.12);
+            --bg: #0b0b0a;
+            --bg-card: #111110;
+            --border: #1e1e1b;
+            --text: #9a968e;
+            --text-light: #c8c4ba;
+            --white: #f2f0eb;
+            --cream: #e8e4db;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        article {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 5rem 2rem 4rem;
+        }
+        .meta {
+            font-size: 0.78rem;
+            color: #4a4840;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+        .lede {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin: 2.5rem 0 1rem;
+        }
+        p {
+            font-size: 0.95rem;
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        .data-box {
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .data-row:last-child { border: none; }
+        .data-label { color: var(--text-light); font-weight: 400; }
+        .data-value { color: var(--gold); font-weight: 500; }
+        .data-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .big-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 500;
+            color: var(--gold);
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .big-label {
+            text-align: center;
+            color: #4a4840;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+        blockquote {
+            border-left: 2px solid var(--gold);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--cream);
+            line-height: 1.6;
+        }
+        .cta-box {
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .cta-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 0.75rem;
+        }
+        .cta-box p {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 0.9rem 2.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover { background: var(--gold); color: var(--bg); }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #2a2820;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2rem; }
+            nav { padding: 1.2rem 1.5rem; }
+            article { padding: 3rem 1.5rem; }
+            .big-number { font-size: 3.5rem; }
+        }
+    </style>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">Start<span>Last</span>Night</a>
+        <div class="nav-links">
+            <a href="/">Opportunities</a>
+            <a href="/careers.html">Career Services</a>
+        </div>
+    </nav>
+
+    <article>
+        <div class="meta">March 7, 2026 &middot; StartLastNight Research</div>
+
+        <h1>Only 6 States Posted Location-Specific Jobs This Week</h1>
+
+        <p class="lede">We scraped 221 job listings from the last 7 days across multiple hiring platforms. The result was striking: only six states had employers posting roles tied to a specific location. The rest? Either remote or didn't specify.</p>
+
+        <div class="big-number">6</div>
+        <div class="big-label">States with location-specific postings</div>
+
+        <div class="data-box">
+            <div class="data-header">The Six</div>
+            <div class="data-row">
+                <span class="data-label">California</span>
+                <span class="data-value">1 listing</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Georgia</span>
+                <span class="data-value">1 listing</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">New York</span>
+                <span class="data-value">1 listing</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Texas</span>
+                <span class="data-value">1 listing</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Virginia</span>
+                <span class="data-value">1 listing</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Washington</span>
+                <span class="data-value">1 listing</span>
+            </div>
+        </div>
+
+        <h2>What This Actually Means</h2>
+
+        <p>Of 221 total listings, only 6 were tied to a specific state. That's 2.7%. The overwhelming majority of employers are either hiring remote or listing positions without geographic constraints.</p>
+
+        <p>This isn't a fluke. It's a structural shift. Companies aren't posting "New York office, Monday through Friday" the way they used to. The ones that are tend to be in predictable industries: government, healthcare, financial services, and enterprise sales territories.</p>
+
+        <blockquote>If you're limiting your job search to your city, you're competing for 2.7% of the market.</blockquote>
+
+        <h2>The Remote Reality</h2>
+
+        <div class="data-box">
+            <div class="data-header">By the Numbers</div>
+            <div class="data-row">
+                <span class="data-label">Total jobs analyzed</span>
+                <span class="data-value">221</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Explicitly remote</span>
+                <span class="data-value">57 (25.8%)</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Location unspecified</span>
+                <span class="data-value">158 (71.5%)</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">State-specific</span>
+                <span class="data-value">6 (2.7%)</span>
+            </div>
+        </div>
+
+        <p>The 71.5% "location unspecified" category is the most interesting. These employers didn't bother listing a location at all. In practice, most of these roles are remote-flexible or fully distributed. The ones that require office presence tend to say so explicitly.</p>
+
+        <h2>What Smart Job Seekers Do With This</h2>
+
+        <p><strong>Expand your radius.</strong> If you're in a state that isn't California, Georgia, New York, Texas, Virginia, or Washington, and you're only looking at local postings, you're fishing in an empty pond this week.</p>
+
+        <p><strong>Apply remote-first.</strong> 97.3% of this week's opportunities don't require you to be anywhere specific. That's not a trend. That's the market.</p>
+
+        <p><strong>Move fast.</strong> These listings are less than 7 days old. The ones from last week are already gone. The ones posted tomorrow will replace today's. The job market rewards speed over perfection.</p>
+
+        <h2>Our Take</h2>
+
+        <p>The data is clear: geography is becoming irrelevant for hiring. The six states that posted location-specific roles this week are outliers, not the norm. If you're still searching by zip code, you're using a 2019 strategy in a 2026 market.</p>
+
+        <p>StartLastNight exists because of this exact shift. We curate opportunities that are less than 7 days old, reviewed by humans, and increasingly location-agnostic. The future of hiring doesn't care where you live. Neither do we.</p>
+
+        <div class="cta-box">
+            <h3>See Every Opportunity</h3>
+            <p>221 curated listings. Updated every morning. $1 a month.</p>
+            <a href="/subscribe.html" class="cta-btn">Subscribe</a>
+        </div>
+    </article>
+
+    <footer>
+        <a href="/">StartLastNight</a> &middot; Curated with intention
+    </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo 6: N letterform (NightShift) built from claw + Mac Mini -->
+  <rect width="200" height="200" fill="#0b0b0a"/>
+  <!-- Left vertical stroke of N = claw slash left -->
+  <line x1="52" y1="36" x2="52" y2="164" stroke="#c9a84c" stroke-width="8" stroke-linecap="round"/>
+  <!-- Diagonal = claw slash center -->
+  <line x1="52" y1="36" x2="148" y2="164" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <!-- Right vertical stroke of N = claw slash right -->
+  <line x1="148" y1="36" x2="148" y2="164" stroke="#c9a84c" stroke-width="8" stroke-linecap="round"/>
+  <!-- Mac Mini base under the N -->
+  <rect x="44" y="170" width="112" height="16" rx="3" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <circle cx="144" cy="178" r="2.5" fill="#c9a84c" opacity="0.8"/>
+</svg>

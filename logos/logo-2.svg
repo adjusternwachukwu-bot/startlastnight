@@ -1,0 +1,14 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo 2: Claw mark inside a hexagon, Mac Mini below -->
+  <rect width="200" height="200" fill="#0b0b0a"/>
+  <!-- Hexagon frame -->
+  <polygon points="100,18 152,48 152,108 100,138 48,108 48,48" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.5"/>
+  <!-- Inner claw -->
+  <line x1="76" y1="52" x2="86" y2="104" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <line x1="98" y1="48" x2="102" y2="104" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120" y1="52" x2="118" y2="104" stroke="#c9a84c" stroke-width="6" stroke-linecap="round"/>
+  <!-- Mac Mini base -->
+  <rect x="50" y="148" width="100" height="28" rx="4" stroke="#c9a84c" stroke-width="2" fill="none"/>
+  <rect x="72" y="140" width="56" height="10" rx="2" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+  <circle cx="136" cy="162" r="3" fill="#c9a84c"/>
+</svg>
